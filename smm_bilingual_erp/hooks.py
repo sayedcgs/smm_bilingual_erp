@@ -1,5 +1,5 @@
 app_name = "smm_bilingual_erp"
-app_title = "SMM_Bilingual_ERP"
+app_title = "SMM Bilingual ERP"
 app_publisher = "Sayed Ibrahim Radwan - DalilShamel.com"
 app_description = "SMM Bilingual ERP - DalilShamel.com"
 app_email = "sayedcgs.erp@gmail.com"
@@ -24,9 +24,10 @@ app_license = "agpl-3.0"
 # Includes in <head>
 # ------------------
 
+# 1. ربط ملف الجافاسكريبت بالواجهة (Front-end)
 # include js, css files in header of desk.html
 # app_include_css = "/assets/smm_bilingual_erp/css/smm_bilingual_erp.css"
-# app_include_js = "/assets/smm_bilingual_erp/js/smm_bilingual_erp.js"
+app_include_js = "/assets/smm_bilingual_erp/js/smm_bilingual_erp.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/smm_bilingual_erp/css/smm_bilingual_erp.css"
@@ -84,6 +85,9 @@ app_license = "agpl-3.0"
 
 # before_install = "smm_bilingual_erp.install.before_install"
 # after_install = "smm_bilingual_erp.install.after_install"
+after_install = ["smm_bilingual_erp.utils.add_bilingual_user_field"]
+after_migrate = ["smm_bilingual_erp.utils.add_bilingual_user_field"]
+
 
 # Uninstallation
 # ------------
@@ -228,6 +232,20 @@ app_license = "agpl-3.0"
 # 	}
 # ]
 
+user_data_fields = [
+   {
+       "doctype": "User",
+       "fieldname": "show_english_labels",
+       "label": "Show English Labels"
+       }
+]
+
+
+# في ملف hooks.py أضف هذا السطر:
+extend_bootinfo = "smm_bilingual_erp.utils.boot_session"
+
+
+
 # Authentication and authorization
 # --------------------------------
 
@@ -246,4 +264,5 @@ app_license = "agpl-3.0"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-
+translated_messages = ["ar"]
+force_load_translations = ["smm_bilingual_erp"]
